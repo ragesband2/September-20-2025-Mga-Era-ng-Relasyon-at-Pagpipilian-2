@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relasyon Era Comparison</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+        }
+
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .clickable {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .clickable:hover {
+            transform: scale(1.02);
+        }
+
+        .image-cell img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+            transition: all 2s ease;
+        }
+
+        .text-cell {
+            font-size: 14px;
+            color: #555;
+        }
+
+        /* Animation classes */
+        .hue-shift {
+            animation: hueShift 2s infinite alternate ease-in-out;
+        }
+
+        @keyframes hueShift {
+            0% { filter: hue-rotate(0deg) saturate(1); }
+            25% { filter: hue-rotate(90deg) saturate(1.2); }
+            50% { filter: hue-rotate(180deg) saturate(1.4); }
+            75% { filter: hue-rotate(270deg) saturate(1.2); }
+            100% { filter: hue-rotate(360deg) saturate(1); }
+        }
+
+        .glow-effect {
+            animation: glow 2s infinite alternate ease-in-out;
+        }
+
+        @keyframes glow {
+            0% { 
+                box-shadow: 0 0 5px #ff0000; 
+                border-color: #ff0000;
+            }
+            25% { 
+                box-shadow: 0 0 10px #00ff00; 
+                border-color: #00ff00;
+            }
+            50% { 
+                box-shadow: 0 0 15px #0000ff; 
+                border-color: #0000ff;
+            }
+            75% { 
+                box-shadow: 0 0 10px #ffff00; 
+                border-color: #ffff00;
+            }
+            100% { 
+                box-shadow: 0 0 5px #ff00ff; 
+                border-color: #ff00ff;
+            }
+        }
+
+        .voice-indicator {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background-color: #e74c3c;
+            border-radius: 50%;
+            margin-left: 10px;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #2ecc71;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        @media (max-width: 768px) {
+            table {
+                font-size: 12px;
+            }
+            
+            th, td {
+                padding: 10px;
+            }
+            
+            .image-cell img {
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mga Era ng Relasyon at Pagpipilian</h1>
+        
+        <!-- Monogamy Era Table -->
+        <div class="table-container">
+            <table id="monogamy-table">
+                <thead>
+                    <tr>
+                        <th colspan="2">Monogamy Era</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="clickable image-cell" data-type="era" data-value="monogamy">
+                            <img src="https://picsum.photos/seed/monogamy1/300/150.jpg" alt="Monogamy Image">
+                        </td>
+                        <td class="clickable text-cell" data-type="era" data-value="monogamy">
+                            <strong>Panahon ng Pag-iisa:</strong><br>
+                            Sa monogamy era, ang pagiging eksklusibo ang batayan ng relasyon. 
+                            Hindi mo maaring magkaroon ng ibang partner habang nasa relasyon ka.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="clickable image-cell" data-type="era" data-value="monogamy">
+                            <img src="https://picsum.photos/seed/monogamy2/300/150.jpg" alt="Monogamy Image">
+                        </td>
+                        <td class="clickable text-cell" data-type="era" data-value="monogamy">
+                            <strong>Kabigatan ng Pagtitiis:</strong><br>
+                            Kapag nahihirapan ka na sa relasyon, hindi ka maaaring lumayo o maghanap ng bagong opsyon.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="clickable image-cell" data-type="era" data-value="monogamy">
+                            <img src="https://picsum.photos/seed/monogamy3/300/150.jpg" alt="Monogamy Image">
+                        </td>
+                        <td class="clickable text-cell" data-type="era" data-value="monogamy">
+                            <strong>Loyalty Pressure:</strong><br>
+                            Mayroon kang pakiramdam na kailangan mong manatili sa relasyon kahit na hindi na ikaw ang masaya.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Bigamy Era Table -->
+        <div class="table-container">
+            <table id="bigamy-table">
+                <thead>
+                    <tr>
+                        <th colspan="2">Bigamy Era</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="clickable image-cell" data-type="era" data-value="bigamy">
+                            <img src="https://picsum.photos/seed/bigamy1/300/150.jpg" alt="Bigamy Image">
+                        </td>
+                        <td class="clickable text-cell" data-type="era" data-value="bigamy">
+                            <strong>Doble Relasyon:</strong><br>
+                            Sa bigamy era, ang pagkakaroon ng dalawang relasyon nang sabay-sabay ay karaniwan.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="clickable image-cell" data-type="era" data-value="bigamy">
+                            <img src="https://picsum.photos/seed/bigamy2/300/150.jpg" alt="Bigamy Image">
+                        </td>
+                        <td class="clickable text-cell" data-type="era" data-value="bigamy">
+                            <strong>Pagkakalat ng Emosyon:</strong><br>
+                            Hindi mo maaring ibigay ang buong emosyon sa isa lamang dahil sa pagkakaroon ng dalawa.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="clickable image-cell" data-type="era" data-value="bigamy">
+                            <img src="https://picsum.photos/seed/bigamy3/300/150.jpg" alt="Bigamy Image">
+                        </td>
+                        <td class="clickable text-cell" data-type="era" data-value="bigamy">
+                            <strong>Panganib sa Paghihiwalay:</strong><br>
+                            Kapag natuklasan ng isa ang katotohanan, maaaring mawalan ka ng pareho.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Ex Era Table -->
+        <div class="table-container">
+            <table id="ex-table">
+                <thead>
+                    <tr>
+                        <th colspan="2">Ex Era</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="clickable image-cell" data-type="era" data-value="ex">
+                            <img src="https://picsum.photos/seed/ex1/300/150.jpg" alt="Ex Image">
+                        </td>
+                        <td class="clickable text-cell" data-type="era" data-value="ex">
+                            <strong>Past Relationships:</strong><br>
+                            Sa ex era, ang mga dating relasyon ay nananatiling impluwensya sa iyong kasalukuyang buhay.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="clickable image-cell" data-type="era" data-value="ex">
+                            <img src="https://picsum.photos/seed/ex2/300/150.jpg" alt="Ex Image">
+                        </td>
+                        <td class="clickable text-cell" data-type="era" data-value="ex">
+                            <strong>Unresolved Issues:</strong><br>
+                            Hindi mo maaaring lumayo sa mga problema mula sa dati dahil patuloy silang bumabalik.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="clickable image-cell" data-type="era" data-value="ex">
+                            <img src="https://picsum.photos/seed/ex3/300/150.jpg" alt="Ex Image">
+                        </td>
+                        <td class="clickable text-cell" data-type="era" data-value="ex">
+                            <strong>Emotional Baggage:</strong><br>
+                            Nagdadala ka ng mga emosyonal na sugat na maaaring sumira ng bagong relasyon.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Open vs Closed Relationship Table -->
+        <div class="table-container">
+            <table id="relationship-comparison">
+                <thead>
+                    <tr>
+                        <th>Bukas na Relasyon</th>
+                        <th>Saradong Relasyon</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="clickable text-cell" data-type="reason" data-value="freedom">
+                            <strong>1. Kalayaan sa Pagpili:</strong><br>
+                            Hindi ka napipilitan na manatili sa isang tao kung hindi ka na masaya.
+                        </td>
+                        <td class="clickable text-cell" data-type="reason" data-value="commitment">
+                            <strong>1. Komitment na Malinaw:</strong><br>
+                            Mayroon kang malinaw na pangako sa isa lamang na tao.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="clickable text-cell" data-type="reason" data-value="no-pressure">
+                            <strong>2. Walang Presyon:</strong><br>
+                            Hindi ka napipilitan na magtiis sa isang relasyon na hindi na ikaw ang masaya.
+                        </td>
+                        <td class="clickable text-cell" data-type="reason" data-value="security">
+                            <strong>2. Seguridad:</strong><br>
+                            Mayroon kang tiwala na ang iyong partner ay eksklusibo sa iyo.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="clickable text-cell" data-type="reason" data-value="self-discovery">
+                            <strong>3. Pagtuklas sa Sarili:</strong><br>
+                            Mas madaling makakuha ng feedback mula sa iba't ibang tao tungkol sa iyong personalidad.
+                        </td>
+                        <td class="clickable text-cell" data-type="reason" data-value="focus">
+                            <strong>3. Pagtutok sa Isa:</strong><br>
+                            Mas madaling magbigay ng oras at atensyon sa isa lamang na tao.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="clickable text-cell" data-type="reason" data-value="less-baggage">
+                            <strong>4. Kaunting Emotional Baggage:</strong><br>
+                            Hindi ka nagdadala ng maraming emosyonal na sugat mula sa dati.
+                        </td>
+                        <td class="clickable text-cell" data-type="reason" data-value="deep-connection">
+                            <strong>4. Malalim na Ugnayan:</strong><br>
+                            Mas malalim ang ugnayan dahil sa eksklusibidad.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="clickable text-cell" data-type="reason" data-value="no-regrets">
+                            <strong>5. Walang Regret:</strong><br>
+                            Hindi ka magrereklamo kung hindi ka na masaya dahil mayroon kang opsyon.
+                        </td>
+                        <td class="clickable text-cell" data-type="reason" data-value="trust">
+                            <strong>5. Pagtitiwala:</strong><br>
+                            Mas madaling magtiwala sa iyong partner dahil sa komitment.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="clickable text-cell" data-type="reason" data-value="age-appropriate">
+                            <strong>6. Tama sa Edad:</strong><br>
+                            Sa edad 30+, mas ligtas na maghanap ng bagong opsyon kaysa sa magtiis sa isang hindi na masaya na relasyon.
+                        </td>
+                        <td class="clickable text-cell" data-type="reason" data-value="stability">
+                            <strong>6. Estabilidad:</strong><br>
+                            Mas matatag ang relasyon dahil sa malinaw na mga alituntunin.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="clickable text-cell" data-type="reason" data-value="no-friendzone">
+                            <strong>7. Walang Friendzone:</strong><br>
+                            Hindi ka napupunta sa friendzone dahil mas libre kang maghanap ng bagong opsyon.
+                        </td>
+                        <td class="clickable text-cell" data-type="reason" data-value="commitment">
+                            <strong>7. Komitment:</strong><br>
+                            Mas malinaw ang mga boundary ng relasyon.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="clickable text-cell" data-type="reason" data-value="move-on-easy">
+                            <strong>8. Madaling Move On:</strong><br>
+                            Mas madaling umalis kung hindi ka na masaya dahil mayroon kang iba pang opsyon.
+                        </td>
+                        <td class="clickable text-cell" data-type="reason" data-value="exclusivity">
+                            <strong>8. Eksklusibidad:</strong><br>
+                            Walang pag-aalinlangan tungkol sa katotohanan ng relasyon.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="clickable text-cell" data-type="reason" data-value="no-third-party">
+                            <strong>9. Walang Third Party:</strong><br>
+                            Hindi ka nahuhuling nasa gitna ng mga problema sa pagitan ng iyong ex at ng bagong partner.
+                        </td>
+                        <td class="clickable text-cell" data-type="reason" data-value="focus">
+                            <strong>9. Pagtutok:</strong><br>
+                            Mas madaling magbigay ng oras sa iyong partner.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="clickable text-cell" data-type="reason" data-value="new-experiences">
+                            <strong>10. Bagong Karanasan:</strong><br>
+                            Makakakuha ka ng iba't ibang karanasan mula sa iba't ibang tao.
+                        </td>
+                        <td class="clickable text-cell" data-type="reason" data-value="depth">
+                            <strong>10. Malalim na Pag-unawa:</strong><br>
+                            Mas malalim ang pag-unawa sa iyong partner dahil sa eksklusibidad.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        <span>Nag-click ka! Isinasagawa ang mga epekto...</span>
+    </div>
+
+    <script>
+        // Voice synthesis setup
+        const synth = window.speechSynthesis;
+        let currentUtterance = null;
+
+        // Function to speak text
+        function speak(text) {
+            if (synth && !currentUtterance) {
+                currentUtterance = new SpeechSynthesisUtterance(text);
+                currentUtterance.lang = 'tl-PH';
+                currentUtterance.rate = 0.8;
+                
+                currentUtterance.onend = () => {
+                    currentUtterance = null;
+                };
+                
+                synth.speak(currentUtterance);
+            }
+        }
+
+        // Function to show notification
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.querySelector('span').textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Add click event listeners to all clickable elements
+        document.querySelectorAll('.clickable').forEach(element => {
+            element.addEventListener('click', function() {
+                const type = this.dataset.type;
+                const value = this.dataset.value;
+                
+                // Show notification
+                showNotification(`Nag-click ka sa ${type === 'era' ? 'Era' : 'Razon'}: ${value}`);
+                
+                // Apply visual effects based on element type
+                if (this.classList.contains('image-cell')) {
+                    // Change image with fade effect
+                    const img = this.querySelector('img');
+                    const randomSeed = Math.floor(Math.random() * 1000);
+                    img.style.opacity = '0';
+                    
+                    setTimeout(() => {
+                        img.src = `https://picsum.photos/seed/${value}${randomSeed}/300/150.jpg`;
+                        img.style.opacity = '1';
+                        
+                        // Add hue shift animation
+                        img.classList.add('hue-shift');
+                        
+                        // Remove animation after 2 seconds
+                        setTimeout(() => {
+                            img.classList.remove('hue-shift');
+                        }, 2000);
+                    }, 300);
+                } else if (this.classList.contains('text-cell')) {
+                    // Apply glow effect to text cell
+                    this.classList.add('glow-effect');
+                    
+                    // Speak the text content
+                    const textContent = this.textContent.trim();
+                    speak(textContent);
+                    
+                    // Remove glow effect after 2 seconds
+                    setTimeout(() => {
+                        this.classList.remove('glow-effect');
+                    }, 2000);
+                }
+            });
+        });
+
+        // Initialize speech synthesis queue
+        setInterval(() => {
+            if (!currentUtterance && Math.random() > 0.7) {
+                const texts = [
+                    "Bukas na relasyon ay mas ligtas sa edad 30+",
+                    "Wag kang mapressure ng babae",
+                    "Si babae ang magfirst move ng panliligaw",
+                    "Move on ay mahirap na proseso",
+                    "Kung utak ang timpla, hanap nalang ng iba"
+                ];
+                const randomText = texts[Math.floor(Math.random() * texts.length)];
+                speak(randomText);
+            }
+        }, 5000);
+
+        // Handle speech synthesis errors
+        synth.onerror = function(event) {
+            console.log("Speech synthesis error:", event.error);
+        };
+    </script>
+</body>
+</html>
